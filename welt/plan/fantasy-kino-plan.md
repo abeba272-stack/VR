@@ -24,6 +24,7 @@ Grundlage: Bestehende Architektur aus [plan/README.md](README.md), [main.swift](
 14. **Startwelt:** Die neue Fantasy-Halle wird als Standardwelt in `~/psvr-kino/welt/welt.json` gespeichert. Die **alte Welt bleibt gesichert** (unter `welten/`).
 15. **Kostenlose 3D-Modelle:** Kein kostenpflichtiges Tripo-Abo – stattdessen Kombination aus kostenlosen CC0-Bibliotheken, kostenlosen KI-Spaces und Blender.
 16. **Tastatur-Kamera (später, Phase 4):** Eine Apple-Kamera (z. B. iPhone Continuity Camera / Schreibtischansicht bzw. Mac-Kamera auf die Tastatur) soll live in die Fantasy-Welt eingeblendet – und bei Bedarf aufgezeichnet – werden können, damit man die physische Tastatur mit aufgesetzter Brille sieht.
+17. **Hand- & Gestentracking (später, Phase 4):** Auf demselben Kamera-Stream soll Apples eingebautes `Vision`-Framework (`VNDetectHumanHandPoseRequest`) Hand- und Fingerposen erkennen können. **Wichtig:** Welche Geste welche Aktion auslöst, entscheidet die Person erst später – Claude **muss** beim Erreichen von Phase 4 zuerst aktiv danach fragen.
 
 ---
 
@@ -152,8 +153,13 @@ Da kostenpflichtiges Tripo entfällt und das M1 MacBook Pro begrenzten Arbeitssp
 
 ---
 
-### Phase 4 (später): Tastatur-Kamera in der Fantasy-Welt (Apple Schreibtischansicht / Live-Kamera)
-**Ziel:** Die echte MacBook-/Schreibtisch-Tastatur per Apple-Kamera live in die Fantasy-Halle einblenden (und optional aufzeichnen), damit man die Tasten findet, ohne die PSVR1 abzunehmen.
+### Phase 4 (später): Tastatur-Kamera & Hand-Gestentracking in der Fantasy-Welt
+**Ziel:** Die echte MacBook-/Schreibtisch-Tastatur per Apple-Kamera live in die Fantasy-Halle einblenden (und optional aufzeichnen) sowie über denselben Kamera-Stream Handgesten per `Vision` erkennen – damit man ohne Abnehmen der Brille tippen und Befehle steuern kann.
+
+> **[!IMPORTANT] Pflicht-Rückfrage an die Person vor Umsetzung von Phase 4:**
+> **Sobald wir bei Phase 4 angekommen sind, darf Claude NICHT eigenmächtig loscoden und Gesten fest verdrahten.** Claude **MUSS** die Person zuerst aktiv fragen:
+> 1. Welche konkrete Apple-Kamera zum Einsatz kommt (iPhone Schreibtischansicht / MacBook-Kamera / externe Webcam) und ob Video-Aufzeichnung zusätzlich zur Live-Durchsicht gewünscht ist.
+> 2. **Welche Gesten aus dem Baukasten (M4.3) die Person nutzen möchte und welche Aktion genau auf welche Geste gelegt werden soll** (plus bevorzugter Hotkey und Schutz vor Fehlauslösungen beim Tippen).
 
 - **M4.1 – Kamera-Modul (`welt/Objekte_Kamera.swift` + `build.sh`):**
   - `build.sh`: `NSCameraUsageDescription` in `Info.plist` ergänzen (`AVFoundation` ist bereits gelinkt).
@@ -172,9 +178,38 @@ Da kostenpflichtiges Tripo entfällt und das M1 MacBook Pro begrenzten Arbeitssp
     - *„Tastatur zeigen“* / *„Tastaturkamera aus“*
     - *„Kamera wechseln“*
     - Optional *„Tastatur aufnehmen“* / *„Aufnahme stoppen“*
+- **M4.3 – Hand- & Gestenerkennung über Apples `Vision`-Framework (`Objekte_Gesten.swift` + `build.sh`):**
+  - **Technischer Aufbau (reines Apple-Framework, kein Fremdcode):**
+    - `build.sh`: `-framework Vision` beim `swiftc`-Aufruf ergänzen.
+    - Analyse läuft auf dem **bereits offenen `AVCaptureSession`-Stream** aus M4.1 (keine zweite Kamera-Sitzung nötig!).
+    - Auswertung über `VNDetectHumanHandPoseRequest` (`maximumHandCount = 2`) auf einer eigenen Hintergrund-Queue, gedrosselt auf **15–20 Analysen pro Sekunde**, damit der 60-FPS-Stereo-Render-Loop völlig ungestört bleibt.
+    - Auslesen der bis zu 21 Gelenkpunkte je Hand (`VNHumanHandPoseObservation`: Handgelenk, Daumenspitze, Zeige-/Mittel-/Ring-/Kleinfinger-Spitzen und Grundgelenke).
+  - **Zuverlässigkeit & Schutz vor Fehlauslösungen:**
+    - Nur Punkte mit hoher Erkennungssicherheit verwenden (`confidence >= 0.6`).
+    - Statische Gesten erst nach kurzer **Haltezeit** (z. B. `0,35–0,6 s`) auslösen, gefolgt von einer **Abklingzeit (`Cooldown ~1,0 s`)** gegen Doppel-Trigger.
+    - Kurze, klare **Rückmeldung** im VR-HUD (optional leiser Ton), sobald eine Geste erkannt wurde – sowie schneller Pausen-/Aus-Schalter für die Gestenerkennung, damit beim normalen Tippen oder Film-Essen nichts versehentlich schaltet.
+  - **Ehrliche Grenzen (dem M1 + Einzelkamera geschuldet):**
+    - Funktioniert ausschließlich im **Sichtfeld der aktiven Apple-Kamera** (ideal: iPhone mit Schreibtischansicht über Tastatur/Händen oder auf die Hände gerichtete Webcam; bei reiner MacBook-Frontkamera müssen die Hände vor den Bildschirm gehalten werden).
+    - Eine einzelne 2D-Kamera liefert 2D-Koordinaten + geschätzte Handgröße (Abstand), kein millimetergenaues 3D-Greifen im Raum – **deshalb Fokus auf klare Schalt-, Halte- und Zieh-Gesten**.
+  - **Ausformulierter Gesten-Baukasten (Ideensammlung zur späteren Auswahl):**
+    - *Statische Einhand-Gesten:*
+      1. **Pinch (Daumen + Zeigefinger berühren sich):** Schneller Klick / Auswählen; beim Halten + Handbewegung als „Ziehen“ (z. B. Leinwandgröße, -abstand oder -höhe stufenlos regeln).
+      2. **Offene Hand / flache Handfläche (alle 5 Finger gestreckt):** Sofort-Stopp / Pause (z. B. Video/Musik pausieren, Gesprächsmodus beenden oder Tastatur-Overlay schließen).
+      3. **Geschlossene Faust:** „Zurücksetzen / Einklinken“ (z. B. „Auf die Couch setzen“ oder Blick zentrieren).
+      4. **Zeigefinger hoch (nur 1 Finger):** Einzelbefehl / Fokus-Aktion oder Tastatur-Fenster einblenden.
+      5. **Peace / Zwei Finger (Zeige- + Mittelfinger):** Schnelles Umschalten zwischen zwei Zuständen (z. B. schwebende 160"-Leinwand ↔ 100"-Holz-TV oder Licht „Sonnenuntergang hell ↔ Kino gedimmt“).
+      6. **Daumen hoch / Daumen runter:** Letzte Claude-Aktion bestätigen / rückgängig machen (`rueckgaengig`) oder Sprach-Vorschlag annehmen/ablehnen.
+    - *Dynamische Bewegungs-Gesten:*
+      7. **Wischen links / rechts (schnelle Handgelenk-Bewegung in X):** Welt wechseln, Kamera umschalten oder Medien vor/zurück.
+      8. **Hand heben / senken (Y-Bewegung bei Pinch oder offener Hand):** Leinwand höher/tiefer schieben, Raumlicht dimmen/heller machen oder Lautstärke regeln.
+    - *Zweihand-Geste:*
+      9. **Beide Hände auseinander / zusammen (Pinch oder offen):** Leinwand bzw. Tastatur-Fenster stufenlos größer / kleiner ziehen!
+    - *Optionale Ausbaustufe für den Mac-Desktop:*
+      10. **Luft-Trackpad / Scroll-Modus:** Zeigefinger-Bewegung bewegt bei Bedarf den Mac-Mauszeiger oder scrollt auf Webseiten (nur optional zuschaltbar, da Maus/Trackpad auf dem Tisch präziser bleiben).
 - **Abnahmekriterium Phase 4:**
   - Kamera-Zugriff wird einmalig per macOS-Dialog erlaubt (bleibt dank fester Signatur in `build.sh` erhalten).
   - Die Tastatur erscheint live und verzögerungsarm im Blickfeld vor der Couch, lässt sich per Taste/Sprache sofort ein- und ausblenden und beeinflusst ausgeschaltet die 60 FPS im Kino nicht.
+  - Die von der Person ausgewählten `Vision`-Gesten lösen zuverlässig und ohne Fehlauslösungen beim normalen Tippen aus, und die 60 FPS bleiben stabil.
 
 ---
 
@@ -186,3 +221,4 @@ Da kostenpflichtiges Tripo entfällt und das M1 MacBook Pro begrenzten Arbeitssp
 4. **Nach jeder Phase bauen und testen** mit:
    `/bin/bash ~/psvr-kino/welt/plan/bauen.sh <bereich>`
 5. **Protokoll & FPS prüfen:** `~/psvr-kino/welt/log.txt` auf `Stereo: 60 Bilder/s`, Spiegelungs-Warnung, Audio-/ElevenLabs-Zeiten und Fehlerfreiheit kontrollieren.
+6. **Bei Phase 4 zuerst nachfragen:** Vor Umsetzung von `Objekte_Kamera.swift` / `Objekte_Gesten.swift` die Person fragen, welche Apple-Kamera genutzt wird und **wie sie die Gesten belegen möchte**.
