@@ -23,6 +23,7 @@ Grundlage: Bestehende Architektur aus [plan/README.md](README.md), [main.swift](
 13. **Sprache & Leben:** **Sprachsteuerung (Claude + ElevenLabs)** bleibt beim Sitzen voll aktiv. Leichte, ruhige Animationen wie **schwebende Feen mit Lichtschein** (und optional subtiles Atmen der Kreaturen) sind gewünscht.
 14. **Startwelt:** Die neue Fantasy-Halle wird als Standardwelt in `~/psvr-kino/welt/welt.json` gespeichert. Die **alte Welt bleibt gesichert** (unter `welten/`).
 15. **Kostenlose 3D-Modelle:** Kein kostenpflichtiges Tripo-Abo – stattdessen Kombination aus kostenlosen CC0-Bibliotheken, kostenlosen KI-Spaces und Blender.
+16. **Tastatur-Kamera (später, Phase 4):** Eine Apple-Kamera (z. B. iPhone Continuity Camera / Schreibtischansicht bzw. Mac-Kamera auf die Tastatur) soll live in die Fantasy-Welt eingeblendet – und bei Bedarf aufgezeichnet – werden können, damit man die physische Tastatur mit aufgesetzter Brille sieht.
 
 ---
 
@@ -148,6 +149,32 @@ Da kostenpflichtiges Tripo entfällt und das M1 MacBook Pro begrenzten Arbeitssp
 - **Abnahmekriterium Phase 3:**
   - Doppelklick auf `PSVR Welt.app` (mit BetterDisplay RGB voller Bereich) startet direkt in der Fantasy-Sonnenuntergangs-Halle.
   - Man sitzt per `Ctrl+Opt+C` oder „Auf die Couch“ bequem vor der schwebenden 160"-Leinwand (oder schaltet per `Ctrl+Opt+T` auf den 100"-Holz-TV um), schaut Videos flüssig bei 60 FPS und kann jederzeit per Sprache mit Claude & ElevenLabs Kreaturen, Größe oder Licht anpassen.
+
+---
+
+### Phase 4 (später): Tastatur-Kamera in der Fantasy-Welt (Apple Schreibtischansicht / Live-Kamera)
+**Ziel:** Die echte MacBook-/Schreibtisch-Tastatur per Apple-Kamera live in die Fantasy-Halle einblenden (und optional aufzeichnen), damit man die Tasten findet, ohne die PSVR1 abzunehmen.
+
+- **M4.1 – Kamera-Modul (`welt/Objekte_Kamera.swift` + `build.sh`):**
+  - `build.sh`: `NSCameraUsageDescription` in `Info.plist` ergänzen (`AVFoundation` ist bereits gelinkt).
+  - Neue Klasse `TastaturKamera` mit reinem `AVFoundation` (`AVCaptureSession` + `AVCaptureVideoDataOutput`, `kCVPixelFormatType_32BGRA`):
+    - Kamerawahl über `AVCaptureDevice.DiscoverySession` mit Priorität:
+      1. Apple **Schreibtischansicht / Integrationskamera** (`.deskViewCamera` auf macOS 13+/14+ via iPhone Continuity Camera – zeigt direkt von oben auf die Tastatur!),
+      2. `.continuityCamera` / `.external` (externe USB- oder Schreibtisch-Kamera),
+      3. `.builtInWideAngleCamera` als Fallback *(Hinweis: die eingebaute MacBook-Webcam filmt nach vorne auf Körper/Brille und sieht ohne Spiegel/Winkel die Tasten nicht)*.
+    - Per Konfigurationsdatei oder Taste/Sprache umschaltbar zwischen erkannten Kameras (`Kamera wechseln`).
+    - Zero-Copy-Übergabe über `CVMetalTextureCache` → `MTLTexture` (15–30 fps, nur aktiv wenn eingeschaltet, damit im normalen Filmbetrieb null Zusatzlast auf dem M1 entsteht).
+- **M4.2 – Tastatur-Fenster in der Welt & optionale Aufzeichnung (`Objekte.swift` + `Sprache.swift`):**
+  - Kleines, leicht geneigtes `SCNPlane`-Fenster (z. B. ~0,55 m × 0,35 m, selbstleuchtend über `emission.contents = kameraTexture`, dezent gerahmt als magische Tischplatte/Pergament) unterhalb des Blickfelds / vor der Couch-Sitzposition platzieren.
+  - Position, Größe und Neigung speicherbar (z. B. in `welt.json`), sodass das Kamerabild in VR ungefähr dort schwebt, wo die echte Tastatur unter den Händen liegt.
+  - Optionales Aufzeichnen als Video: Wenn „aufzeichnen“ gewünscht ist, neben der Live-Durchsicht einen schaltbaren `AVAssetWriter` (`.mp4`/`.mov` nach `~/psvr-kino/welt/aufnahmen/`, diesen Ordner unbedingt in `.gitignore` eintragen!).
+  - Steuerung (bevorzugt per Hotkey – vorab in `plan/README.md` auf freie `Ctrl+Opt`-Taste wie `B` oder `I` eintragen – und per Sprache):
+    - *„Tastatur zeigen“* / *„Tastaturkamera aus“*
+    - *„Kamera wechseln“*
+    - Optional *„Tastatur aufnehmen“* / *„Aufnahme stoppen“*
+- **Abnahmekriterium Phase 4:**
+  - Kamera-Zugriff wird einmalig per macOS-Dialog erlaubt (bleibt dank fester Signatur in `build.sh` erhalten).
+  - Die Tastatur erscheint live und verzögerungsarm im Blickfeld vor der Couch, lässt sich per Taste/Sprache sofort ein- und ausblenden und beeinflusst ausgeschaltet die 60 FPS im Kino nicht.
 
 ---
 
