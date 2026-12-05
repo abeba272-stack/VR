@@ -1,6 +1,12 @@
 # Aufgaben: Sprache
 Zuständig für `Sprache.swift` und `Claude.swift`. Erst `README.md` lesen.
 
+## AUFTRAG Fantasy-Kino (05.12., 01:23, von der Person freigegeben) – hat Vorrang
+Grundlage: `plan/fantasy-kino-plan.md`.
+Deine Teile:
+1. Sofortbefehle ohne Claude: „auf die Couch“, „hinsetzen“, „aufs Sofa“ → `NotificationCenter.default.post(name: Notification.Name("welt.aufCouch"))`. „Schwebende Leinwand“ / „zurück zum Fernseher“ → Notification `welt.tvModus` mit `userInfo["modus"] = "leinwand"|"tv"` (Objekte beobachtet sie).
+2. M3.2: Ende-zu-Ende-Test von der Couch aus (Mikrofon, ElevenLabs, HUD-Lesbarkeit in 3D); Fehler-Rücklauf aus `World.apply` ist schon drin, prüfen.
+
 ## NEUE VORGABE der Person (04.12., 23:13) – hat Vorrang vor allem darunter
 **Kein API-Schlüssel.** Claude soll über das Abo/den Account der Person laufen, nicht über die bezahlte API. `api_key.txt` wird nicht mehr angelegt.
 1. Prüfen, ob die Claude Code CLI (`claude`) auf dem Mac installiert und mit dem Abo angemeldet ist (`which claude`, `claude -p "Hallo" --output-format json`). Nicht installieren oder anmelden, ohne die Person zu fragen.

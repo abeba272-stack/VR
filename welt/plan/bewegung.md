@@ -1,6 +1,13 @@
 # Aufgaben: Bewegung
 Zuständig für `Bewegung.swift`. Erst `README.md` lesen.
 
+## AUFTRAG Fantasy-Kino (05.12., 01:23, von der Person freigegeben) – hat Vorrang
+Grundlage: `plan/fantasy-kino-plan.md`. **Abweichung:** M0.2 (30 Bilder/s) entfällt, es bleibt bei 60.
+Deine Teile:
+1. M1.4 „Auf die Couch“: Notification `welt.aufCouch` beobachten; Körperposition auf den Sitzpunkt aus Objekte (`World.sitzplatz` o. ä., mit Objekte abstimmen) setzen, Augenhöhe sitzend ~1,15 m, Blick zum TV, danach `head.recenter()`. Taste Ctrl+Opt+C.
+2. Stehen/Sitzen sauber trennen (y-Höhe), Laufen von der Couch weg soll wieder Stehhöhe geben.
+3. Prüfen, ob die Bildschirmaufnahme (Objekte) die Bildrate unter 60 drückt, und im Stand vermerken.
+
 ## NEUE VORGABE der Person (04.12., 23:13) – hat Vorrang vor allem darunter
 **Die Welt soll in der Brille echt dreidimensional (stereoskopisch) sein**, nicht als flache Leinwand im Kinomodus.
 1. VR-Modus der Box statt Kinomodus: Befehl 0x23 mit VR-Modus an, Bild 1920×1080 nebeneinander (linkes/rechtes Auge je 960×1080). Was die Box genau erwartet (Befehl, Bildrate, ob 60 Hz am Mac reicht), zuerst recherchieren und klein testen.

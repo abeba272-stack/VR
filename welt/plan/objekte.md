@@ -1,6 +1,15 @@
 # Aufgaben: Objekte
 Zuständig für `Objekte.swift`. Erst `README.md` lesen.
 
+## AUFTRAG Fantasy-Kino (05.12., 01:23, von der Person freigegeben) – hat Vorrang
+Grundlage: `plan/fantasy-kino-plan.md` (von der Person mit Gemini geschrieben). **Abweichungen, die die Person bestätigt hat:** Bildrate bleibt 60 (nicht 30). Der Mac-Bildschirm muss *erweitert* sein, nicht gespiegelt (sonst filmt der Fernseher sich selbst).
+Deine Teile, in dieser Reihenfolge:
+1. M0.1 alte Welt sichern (`welten/alt-aussenwelt.json`).
+2. M1.1–M1.3: Halle (~10×12 m, 5,5 m hoch, Fenster seitlich, nicht hinter dem TV), Möbel (Couch, Teppich, Lowboard), Kreaturen registrieren (drache vorhanden; fee/zwerg/elf sobald Modelle da sind, vorher einfache Platzhalter), Tageszeit `sonnenuntergang`, Lichtlimit beachten. Sitzpunkt (`sitzPosition`, `sitzBlickwinkel`) im Weltzustand ablegen und für Bewegung lesbar machen (z. B. `World.sitzplatz`).
+3. M2.1–M2.3: neue Datei `Objekte_Bildschirm.swift` (build.sh nimmt alle *.swift automatisch, ScreenCaptureKit/CoreMedia/CoreVideo und die Info.plist-Erlaubnis sind schon drin). Hauptdisplay erfassen, nicht „SIE HMD“; erkennen und ins HUD/Log melden, wenn gespiegelt wird. Gebogene 100"-Fläche, TV/Leinwand-Modus, Werkzeug `fernseher_einstellen`, Tasten T, F, V, Pfeil hoch/runter (alle mit Ctrl+Opt, in README eingetragen).
+4. M3.1 Feen-Schweben und sanftes Atmen, M3.3 Startwelt als `welt.json` + `welten/fantasy-kino.json`.
+Ehrlich im Stand festhalten, wie lesbar Text auf dem TV ist.
+
 ## NEUE VORGABE der Person (04.12., 23:13)
 Die Welt soll in der Brille echt 3D wirken (Stereo baut der Bewegungs-Thread). Für dich: Tiefenhinweise stärken (Schatten, Abstände, Größen in echten Metern, Objekte in verschiedenen Entfernungen und Höhen statt alles in einer Ebene). Die Bau-Regeln für Claude entsprechend schärfen. Außerdem kommt Claude künftig über die Claude Code CLI statt über die API: die Bau-Befehle kommen dann als JSON-Liste `[{"tool": …, "input": …}]` und gehen weiterhin an `World.apply`. `World.werkzeuge` bleibt die Beschreibung des Befehlsformats; halte sie knapp und eindeutig, da sie als Text im Prompt landet.
 

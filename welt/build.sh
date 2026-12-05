@@ -3,7 +3,8 @@ set -e
 cd "$(dirname "$0")"
 APP="$HOME/psvr-kino/PSVR Welt.app"
 mkdir -p "$APP/Contents/MacOS"
-swiftc -O main.swift Kern.swift Bewegung.swift Objekte.swift Claude.swift Sprache.swift Bewegung_Stereo.swift -o "$APP/Contents/MacOS/PSVRWelt" -framework SceneKit -framework SpriteKit -framework Speech -framework AVFoundation -framework Carbon -framework CoreAudio -framework AudioToolbox -framework Metal -framework MetalKit
+# Alle Swift-Dateien direkt in welt/ (neue Bereichsdateien wie Objekte_Bildschirm.swift kommen automatisch mit)
+swiftc -O *.swift -o "$APP/Contents/MacOS/PSVRWelt" -framework SceneKit -framework SpriteKit -framework Speech -framework AVFoundation -framework Carbon -framework CoreAudio -framework AudioToolbox -framework Metal -framework MetalKit -framework ScreenCaptureKit -framework CoreMedia -framework CoreVideo
 cat > "$APP/Contents/Info.plist" <<PL
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -17,6 +18,7 @@ cat > "$APP/Contents/Info.plist" <<PL
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSMicrophoneUsageDescription</key><string>Damit du der Welt per Sprache sagen kannst, was gebaut werden soll.</string>
 <key>NSSpeechRecognitionUsageDescription</key><string>Wandelt deine Sprache in Text um.</string>
+<key>NSScreenCaptureUsageDescription</key><string>Zeigt deinen Mac-Bildschirm auf dem Fernseher in der Welt.</string>
 </dict></plist>
 PL
 # Feste Signatur (Apple-Development-Zertifikat), damit macOS Mikrofon-/Spracherlaubnis über Neubauten hinweg behält.

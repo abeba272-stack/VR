@@ -2,7 +2,11 @@
 
 Stand: 04.12.2026, 23:05 (Planungs-Thread). Diese Datei gilt für alle Threads, die an der App arbeiten.
 
-## Aktuelle Prioritäten (04.12., 23:13)
+## Aktueller Auftrag (05.12., 01:23): Fantasy-Kino
+Plan: `plan/fantasy-kino-plan.md` (Person + Gemini), von der Person freigegeben mit zwei Korrekturen: **60 Bilder/s bleiben** (30 ruckelt beim Kopfdrehen) und **Mac-Bildschirm erweitert statt gespiegelt** (sonst zeigt der TV die VR-App selbst). Verteilung: Objekte = Halle, Kreaturen, Licht, TV + Mac-Bild (`Objekte_Bildschirm.swift`), Startwelt. Bewegung = „Auf die Couch“, Sitzhöhe. Sprache = Sofortbefehle, Test von der Couch. Planung = build.sh (baut jetzt alle `*.swift` in welt/, ScreenCaptureKit drin), README.
+Ehrliche Grenze: 100" in 2,5 m bekommt in der Brille nur ~450 px Breite für den ganzen Mac-Bildschirm. Video gut, kleiner Text kaum lesbar.
+
+## Frühere Prioritäten (04.12., 23:13)
 1. ~~Sprache: Claude über die CLI mit dem Abo statt API~~ erledigt 23:15 (claude -p, 5–6 s pro Anfrage).
 2. ~~Bewegung: Stereo-3D~~ läuft, von der Person am 05.12. um 00:04 bestätigt. **Voraussetzung:** BetterDisplay stellt „SIE HMD“ auf RGB mit vollem Bereich. Der Mac-Standard YCbCr mit begrenztem Bereich ergab ein Schwarzbild. Laufen mit W/A/S/D, Zentrieren per Sprache, Mikrofon-Taste oder Ctrl+Opt+R.
 3. Objekte: Tiefenwirkung (siehe objekte.md).
@@ -57,6 +61,8 @@ Regeln:
 | X | VR-3D / Kino umschalten | Bewegung |
 | W / A / S / D **ohne** Ctrl+Option | Laufen (nur im VR-3D-Modus aktiv, eigene Signatur „LAUF“; blockiert solange diese Tasten systemweit!) | Bewegung |
 | frei für Bewegung (mit Ctrl+Option) | W, A, D | |
+| T / F / V / Pfeil ↑ ↓ | TV↔Leinwand / größer / kleiner / höher / tiefer (geplant) | Objekte |
+| C | Auf die Couch (geplant) | Bewegung |
 | Z / K / L / N | Rückgängig / schnell speichern / laden / neue Welt | Objekte |
 Andere Tasten vorher hier eintragen lassen.
 
@@ -79,6 +85,8 @@ osascript: do shell script "/bin/bash ~/psvr-kino/welt/plan/bauen.sh <sprache|be
 Jeder Thread pflegt in seiner Aufgabendatei den Abschnitt „Stand“ (Datum, Uhrzeit, was erledigt/kaputt ist) und meldet größere Schritte dem Planungs-Thread. Der Planungs-Thread hält diese README aktuell.
 
 ## Benachrichtigungen zwischen Bereichen
+- `welt.aufCouch`: Sprache sendet, Bewegung setzt auf den Sitzplatz (geplant).
+- `welt.tvModus` (userInfo `modus` = `tv`|`leinwand`): Sprache sendet, Objekte schaltet um (geplant).
 - `welt.zentrieren` (NotificationCenter): Sprache sendet sie bei „zentrieren/neu ausrichten/Mitte“, Bewegung ruft dann `head.recenter()` auf. Mikrofon-Stumm-Taste der Brille (Byte 0, Bit 0x08) zentriert ebenfalls (Bewegung, seit 23:36, Belegung noch mit echten Drücken zu prüfen).
 
 ## Bekannte Fakten
