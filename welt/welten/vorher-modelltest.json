@@ -1,0 +1,16 @@
+{
+  "ground" : "grün",
+  "nextId" : 2,
+  "objects" : [
+    {
+      "color" : "dunkelgrün",
+      "id" : 1,
+      "shape" : "baum",
+      "size" : 5,
+      "x" : -4,
+      "y" : 0,
+      "z" : -8
+    }
+  ],
+  "sky" : "auto"
+}

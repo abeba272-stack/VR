@@ -1,0 +1,25 @@
+# Geheimnisse – niemals committen
+.env
+.env.*
+*_key.txt
+*key*.txt
+api_key.txt
+*.pem
+*.p12
+.tripo/
+
+# Logs, Sperren, temporäre Dateien
+log.txt
+*.log
+welt/plan/BUILD.lock
+.DS_Store
+*.swp
+
+# Gebaute Programme (lassen sich aus dem Quellcode neu bauen)
+*.app/
+psvrkino
+psvrsensor
+
+# Bildschirmfotos vom Mac-Schreibtisch (zeigen private Chats) – nur lokal
+vr2.png
+vrtest.png

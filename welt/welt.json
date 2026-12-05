@@ -1,0 +1,212 @@
+{
+  "ground" : "grün",
+  "nextId" : 24,
+  "objects" : [
+    {
+      "color" : "creme",
+      "id" : 1,
+      "rot" : 20,
+      "shape" : "haus",
+      "size" : 8,
+      "x" : -6,
+      "y" : 0,
+      "z" : -14
+    },
+    {
+      "color" : "beige",
+      "id" : 2,
+      "rot" : -25,
+      "shape" : "haus",
+      "size" : 7,
+      "x" : 7,
+      "y" : 0,
+      "z" : -18
+    },
+    {
+      "color" : "dunkelgrün",
+      "id" : 3,
+      "shape" : "baum",
+      "size" : 9,
+      "x" : -12,
+      "y" : 0,
+      "z" : -10
+    },
+    {
+      "color" : "dunkelgrün",
+      "id" : 4,
+      "shape" : "baum",
+      "size" : 11,
+      "x" : -15,
+      "y" : 0,
+      "z" : -22
+    },
+    {
+      "color" : "grün",
+      "id" : 5,
+      "shape" : "laubbaum",
+      "size" : 6,
+      "x" : 3,
+      "y" : 0,
+      "z" : -8
+    },
+    {
+      "color" : "hellgrün",
+      "id" : 6,
+      "shape" : "laubbaum",
+      "size" : 7,
+      "x" : 12,
+      "y" : 0,
+      "z" : -11
+    },
+    {
+      "color" : "gelb",
+      "id" : 8,
+      "shape" : "lampe",
+      "size" : 3.5,
+      "x" : -2,
+      "y" : 0,
+      "z" : -6
+    },
+    {
+      "color" : "orange",
+      "id" : 9,
+      "shape" : "lampe",
+      "size" : 3.5,
+      "x" : 2.5,
+      "y" : 0,
+      "z" : -12
+    },
+    {
+      "color" : "holz",
+      "id" : 10,
+      "shape" : "bank",
+      "size" : 1.8,
+      "x" : -1,
+      "y" : 0,
+      "z" : -4
+    },
+    {
+      "color" : "stein",
+      "id" : 11,
+      "shape" : "brunnen",
+      "size" : 2.5,
+      "x" : 4,
+      "y" : 0,
+      "z" : -5
+    },
+    {
+      "color" : "weiß",
+      "id" : 12,
+      "shape" : "säule",
+      "size" : 3,
+      "x" : -4,
+      "y" : 0,
+      "z" : -6
+    },
+    {
+      "color" : "grau",
+      "id" : 13,
+      "shape" : "stein",
+      "size" : 1.2,
+      "x" : 1.5,
+      "y" : 0,
+      "z" : -3.5
+    },
+    {
+      "color" : "rot",
+      "id" : 14,
+      "shape" : "blume",
+      "size" : 0.45,
+      "x" : 0.5,
+      "y" : 0,
+      "z" : -2.5
+    },
+    {
+      "color" : "gelb",
+      "id" : 15,
+      "shape" : "blume",
+      "size" : 0.4,
+      "x" : 0.8,
+      "y" : 0,
+      "z" : -2.8
+    },
+    {
+      "color" : "lila",
+      "id" : 16,
+      "shape" : "blume",
+      "size" : 0.42,
+      "x" : 0.2,
+      "y" : 0,
+      "z" : -2.9
+    },
+    {
+      "color" : "stein",
+      "id" : 17,
+      "shape" : "berg",
+      "size" : 90,
+      "x" : -60,
+      "y" : 0,
+      "z" : -120
+    },
+    {
+      "color" : "erde",
+      "id" : 18,
+      "shape" : "berg",
+      "size" : 120,
+      "x" : 40,
+      "y" : 0,
+      "z" : -140
+    },
+    {
+      "color" : "weiß",
+      "id" : 19,
+      "shape" : "wolke",
+      "size" : 14,
+      "x" : -20,
+      "y" : 28,
+      "z" : -60
+    },
+    {
+      "color" : "weiß",
+      "id" : 20,
+      "shape" : "wolke",
+      "size" : 18,
+      "x" : 25,
+      "y" : 34,
+      "z" : -80
+    },
+    {
+      "color" : "sand",
+      "id" : 21,
+      "rot" : 90,
+      "shape" : "weg",
+      "size" : 16,
+      "tiefe" : 2,
+      "x" : 0,
+      "y" : 0,
+      "z" : -10
+    },
+    {
+      "color" : "wasser",
+      "id" : 22,
+      "shape" : "wasser",
+      "size" : 5,
+      "x" : -8,
+      "y" : 0,
+      "z" : -4
+    },
+    {
+      "color" : "grau",
+      "id" : 23,
+      "name" : "Drache",
+      "rot" : 180,
+      "shape" : "drache",
+      "size" : 4,
+      "x" : 4.1,
+      "y" : 0,
+      "z" : 4.3
+    }
+  ],
+  "sky" : "auto",
+  "tageszeit" : "nacht"
+}

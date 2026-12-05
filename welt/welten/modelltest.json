@@ -1,0 +1,210 @@
+{
+ "objects": [
+  {
+   "id": 1,
+   "shape": "haus",
+   "color": "creme",
+   "x": -6,
+   "y": 0,
+   "z": -14,
+   "size": 8,
+   "rot": 20
+  },
+  {
+   "id": 2,
+   "shape": "haus",
+   "color": "beige",
+   "x": 7,
+   "y": 0,
+   "z": -18,
+   "size": 7,
+   "rot": -25
+  },
+  {
+   "id": 3,
+   "shape": "baum",
+   "color": "dunkelgrün",
+   "x": -12,
+   "y": 0,
+   "z": -10,
+   "size": 9
+  },
+  {
+   "id": 4,
+   "shape": "baum",
+   "color": "dunkelgrün",
+   "x": -15,
+   "y": 0,
+   "z": -22,
+   "size": 11
+  },
+  {
+   "id": 5,
+   "shape": "laubbaum",
+   "color": "grün",
+   "x": 3,
+   "y": 0,
+   "z": -8,
+   "size": 6
+  },
+  {
+   "id": 6,
+   "shape": "laubbaum",
+   "color": "hellgrün",
+   "x": 12,
+   "y": 0,
+   "z": -11,
+   "size": 7
+  },
+  {
+   "id": 7,
+   "shape": "turm",
+   "color": "stein",
+   "x": 0,
+   "y": 0,
+   "z": -35,
+   "size": 16
+  },
+  {
+   "id": 8,
+   "shape": "lampe",
+   "color": "gelb",
+   "x": -2,
+   "y": 0,
+   "z": -6,
+   "size": 3.5
+  },
+  {
+   "id": 9,
+   "shape": "lampe",
+   "color": "orange",
+   "x": 2.5,
+   "y": 0,
+   "z": -12,
+   "size": 3.5
+  },
+  {
+   "id": 10,
+   "shape": "bank",
+   "color": "holz",
+   "x": -1,
+   "y": 0,
+   "z": -4,
+   "size": 1.8
+  },
+  {
+   "id": 11,
+   "shape": "brunnen",
+   "color": "stein",
+   "x": 4,
+   "y": 0,
+   "z": -5,
+   "size": 2.5
+  },
+  {
+   "id": 12,
+   "shape": "säule",
+   "color": "weiß",
+   "x": -4,
+   "y": 0,
+   "z": -6,
+   "size": 3
+  },
+  {
+   "id": 13,
+   "shape": "stein",
+   "color": "grau",
+   "x": 1.5,
+   "y": 0,
+   "z": -3.5,
+   "size": 1.2
+  },
+  {
+   "id": 14,
+   "shape": "blume",
+   "color": "rot",
+   "x": 0.5,
+   "y": 0,
+   "z": -2.5,
+   "size": 0.45
+  },
+  {
+   "id": 15,
+   "shape": "blume",
+   "color": "gelb",
+   "x": 0.8,
+   "y": 0,
+   "z": -2.8,
+   "size": 0.4
+  },
+  {
+   "id": 16,
+   "shape": "blume",
+   "color": "lila",
+   "x": 0.2,
+   "y": 0,
+   "z": -2.9,
+   "size": 0.42
+  },
+  {
+   "id": 17,
+   "shape": "berg",
+   "color": "stein",
+   "x": -60,
+   "y": 0,
+   "z": -120,
+   "size": 90
+  },
+  {
+   "id": 18,
+   "shape": "berg",
+   "color": "erde",
+   "x": 40,
+   "y": 0,
+   "z": -140,
+   "size": 120
+  },
+  {
+   "id": 19,
+   "shape": "wolke",
+   "color": "weiß",
+   "x": -20,
+   "y": 28,
+   "z": -60,
+   "size": 14
+  },
+  {
+   "id": 20,
+   "shape": "wolke",
+   "color": "weiß",
+   "x": 25,
+   "y": 34,
+   "z": -80,
+   "size": 18
+  },
+  {
+   "id": 21,
+   "shape": "weg",
+   "color": "sand",
+   "x": 0,
+   "y": 0,
+   "z": -10,
+   "size": 16,
+   "rot": 90,
+   "tiefe": 2
+  },
+  {
+   "id": 22,
+   "shape": "wasser",
+   "color": "wasser",
+   "x": -8,
+   "y": 0,
+   "z": -4,
+   "size": 5
+  }
+ ],
+ "sky": "auto",
+ "ground": "grün",
+ "nextId": 23,
+ "tageszeit": "abend"
+}

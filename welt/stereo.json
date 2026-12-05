@@ -1,0 +1,19 @@
+{
+  "augenabstand" : 0.063,
+  "bildrate" : 60,
+  "farbsaum" : [
+    0.98,
+    1,
+    1.02
+  ],
+  "linseHoehe" : 0.03949,
+  "linsenAbstand" : 0.0630999878,
+  "sichtfeld" : 103.57,
+  "ueberabtastung" : 1.3,
+  "verzerrung" : [
+    0.75239515,
+    -0.84751135,
+    0.42455423,
+    0.66200039
+  ]
+}

@@ -1,0 +1,23 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+APP="$HOME/psvr-kino/PSVR Welt.app"
+mkdir -p "$APP/Contents/MacOS"
+swiftc -O main.swift Kern.swift Bewegung.swift Objekte.swift Claude.swift Sprache.swift -o "$APP/Contents/MacOS/PSVRWelt" -framework SceneKit -framework SpriteKit -framework Speech -framework AVFoundation -framework Carbon -framework CoreAudio -framework AudioToolbox
+cat > "$APP/Contents/Info.plist" <<PL
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.psvr.welt</string>
+<key>CFBundleName</key><string>PSVR Welt</string>
+<key>CFBundleExecutable</key><string>PSVRWelt</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1</string>
+<key>LSUIElement</key><true/>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSMicrophoneUsageDescription</key><string>Damit du der Welt per Sprache sagen kannst, was gebaut werden soll.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Wandelt deine Sprache in Text um.</string>
+</dict></plist>
+PL
+codesign --force --sign - "$APP"
+echo "Fertig: $APP"
