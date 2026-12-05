@@ -13,13 +13,13 @@ Grundlage: Bestehende Architektur aus [plan/README.md](README.md), [main.swift](
 3. **Stil:** **Stilisiert und märchenhaft** (klare Formen, matte/warme Materialien, stimmige Silhouetten – bewusst nicht fotorealistisch, da dies auf PSVR1 / 60 Hz am Mac nicht überzeugt).
 4. **Lichtstimmung:** **Sonnenuntergang** (warmes goldenes, oranges und leicht violettes Abendlicht durch die großen Hallenfenster + warme Innenlichter).
 5. **Sitzplatz & Kreaturen:** Eine **Couch**, auf die man sich direkt setzen kann, plus **Fantasy-Kreaturen** wie **Drachen** (`drache.usdz` existiert bereits), **Feen** (mit Lichtschein und leichtem Schweben), **Zwerge** und **Elfen**.
-6. **Bildschirm-Form:** Ein großer **Fernseher im Holzrahmen** (auf Konsole/Podest), zusätzlich **per Taste und Sprache umschaltbar auf eine schwebende Kino-Leinwand**.
-7. **Abstand, Größe & Krümmung:** Etwa **2,5 m Abstand** von der Couch, ca. **100 Zoll** Diagonale (~2,21 m × 1,25 m bei 16:9), **leicht gebogen (Curved)** gegen Randunschärfe in der PSVR1.
-8. **Desktop-Inhalt & Einsatzzweck:** **Kompletter MacBook-Hauptbildschirm**. Hauptfokus sind **Filme/YouTube**, aber so gut wie möglich auf **Lesbarkeit und Filmwiedergabe** optimiert (mit dem realistischen Wissen, dass kleiner Text/Code in der PSVR1-Auflösung grenzwertig bleibt).
+6. **Bildschirm-Form (Nachtrag 01:25):** Standard beim Sitzen ist eine **große schwebende Kino-Leinwand (~160 Zoll, ≈ 3,5 m breit)**; ein **großer Fernseher im Holzrahmen (~100 Zoll)** auf Konsole/Podest bleibt als **zweiter Modus per Taste (`Ctrl+Opt+T`) und Sprache** umschaltbar.
+7. **Abstand, Größe & Krümmung:** Etwa **2,5 m Abstand** von der Couch, **leicht gebogen (Curved)** gegen Randunschärfe in der PSVR1. Standardgröße **~160 Zoll** (~70° Blickwinkel, ≈ 650–700 px Breite in der Brille), per `F`/`V` und Sprache **bis ca. 200 Zoll** vergrößerbar.
+8. **Desktop-Inhalt & Einsatzzweck (Korrektur Claude):** **Kompletter MacBook-Hauptbildschirm im erweiterten Modus (nicht gespiegelt)** – bei Spiegelung würde der Fernseher die VR-App und damit sich selbst abfilmen. Hauptfokus sind **Filme/YouTube**; 100" in 2,5 m bekommt in der Brille nur ~450 px Breite, ~160" liefert ~650–700 px – Videos wirken gut, kleiner Text/Code bleibt nur stark vergrößert oder beim Vorbeugen lesbar.
 9. **Bildschirm-Anpassung:** Größe, Abstand und Höhe sollen **per Taste und Sprache** veränderbar sein.
 10. **Sitz-Funktion:** Zum Start **ein fester Befehl „Auf die Couch“** (plus Hotkey), später erweiterbar auf weitere Plätze.
 11. **Bewegung & Komfort:** Bestehendes Laufen/Drehen per Tastatur (`W/A/S/D`, `Q/E`, Pfeiltasten) reicht völlig. **Keine Kollision** und **keine Teleportation** nötig.
-12. **Framerate-Ziel:** **30 FPS** reichen locker aus – schafft viel GPU-/CPU-Puffer auf dem M1 MacBook Pro für Halle, Kreaturen und Live-Desktop-Capture.
+12. **Framerate-Ziel (Korrektur Claude & Person):** **60 Bilder/s bleiben fest aktiv** (nicht 30 FPS). In VR wird das Bild beim Kopfdrehen nur so oft neu gezeichnet wie die Render-Rate – 30 FPS ruckeln sichtbar und verursachen schnell Übelkeit; der M1 schafft 60 FPS für die Halle.
 13. **Sprache & Leben:** **Sprachsteuerung (Claude + ElevenLabs)** bleibt beim Sitzen voll aktiv. Leichte, ruhige Animationen wie **schwebende Feen mit Lichtschein** (und optional subtiles Atmen der Kreaturen) sind gewünscht.
 14. **Startwelt:** Die neue Fantasy-Halle wird als Standardwelt in `~/psvr-kino/welt/welt.json` gespeichert. Die **alte Welt bleibt gesichert** (unter `welten/`).
 15. **Kostenlose 3D-Modelle:** Kein kostenpflichtiges Tripo-Abo – stattdessen Kombination aus kostenlosen CC0-Bibliotheken, kostenlosen KI-Spaces und Blender.
@@ -39,7 +39,7 @@ Da kostenpflichtiges Tripo entfällt und das M1 MacBook Pro begrenzten Arbeitssp
    - Die `.glb`-Dateien in `~/psvr-kino/welt/modelle/eingang/` ablegen und mit `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python modelle/importieren.py -- 3500` in schlanke `.usdz`-Dateien (max. 3.000–4.000 Dreiecke) umwandeln.
 3. **Optional Blender MCP mit Claude:**
    - Über einen Blender-MCP-Server kann Claude Maße (echte Meter), Nullpunkt (`y = 0` auf dem Boden) und Ausrichtung (`+z`/`-z`) direkt in Blender kontrollieren, bevor exportiert wird.
-4. **Performance-Budget (für sichere 30+ FPS auf M1):**
+4. **Performance-Budget (für sichere 60 FPS auf M1):**
    - Pro Welt maximal ~15 detaillierte KI-/Import-Modelle; möglichst wenige einzelne SceneKit-Knoten (Hallen-Grundstruktur zusammengefasst statt 100 Einzelsteine); geteilte Geometrien in `Objekte.swift` beibehalten.
 
 ---
@@ -55,17 +55,17 @@ Da kostenpflichtiges Tripo entfällt und das M1 MacBook Pro begrenzten Arbeitssp
 
 ## 4. Modulare Phasen & Meilensteine
 
-### Phase 0: Sicherung & 30-FPS-Basis
-**Ziel:** Bestehende Welt schützen und Render-Takt sauber auf 30 FPS vorbereiten.
+### Phase 0: Sicherung & 60-FPS-Prüfung
+**Ziel:** Bestehende Welt schützen und volle 60 FPS beibehalten.
 
-- **M0.1 – Alte Welt sichern:**
-  - Aktuelle `~/psvr-kino/welt/welt.json` vor jeder Änderung als `~/psvr-kino/welt/welten/alt-aussenwelt.json` kopieren (zusätzlich zu `modelltest.json` und `vorher-modelltest.json`).
+- **M0.1 – Alte Welt sichern:** *(erledigt)*
+  - Aktuelle `~/psvr-kino/welt/welt.json` als `~/psvr-kino/welt/welten/alt-aussenwelt.json` gesichert (zusätzlich zu `modelltest.json` und `vorher-modelltest.json`).
   - Prüfen, dass `weltLaden("alt-aussenwelt")` sie jederzeit zurückholt.
-- **M0.2 – 30-FPS-Modus sauber schalten:**
-  - In `Bewegung_Stereo.swift` prüfen, wie `StereoEinstellungen.bildrate` (aktuell Standard `60`) verwendet wird: falls `MTKView.preferredFramesPerSecond` oder das Render-Intervall noch fest auf `60` steht, sauber an `einst.bildrate` koppeln und `stereo.json` auf `bildrate: 30` konfigurierbar machen (Kopf-Sensorik läuft unabhängig weiter mit hoher Rate, sodass keine Verzögerung im Tracking entsteht).
+- **M0.2 – 60-FPS-Basis beibehalten:** *(entfällt als Drosselung – Korrektur 01:23)*
+  - `StereoEinstellungen.bildrate` bleibt auf **60 Bilder/s**, um Ruckeln beim Kopfdrehen und Übelkeit zu vermeiden.
 - **Abnahmekriterium Phase 0:**
   - `alt-aussenwelt.json` existiert unter `welten/`.
-  - `welt/log.txt` zeigt stabil `Stereo: 30 Bilder/s` ohne Stottern beim Umschauen.
+  - `welt/log.txt` zeigt weiterhin stabil `Stereo: 60 Bilder/s`.
 
 ---
 
@@ -89,32 +89,32 @@ Da kostenpflichtiges Tripo entfällt und das M1 MacBook Pro begrenzten Arbeitssp
   - `Bewegung.swift`: Observer für `Notification.Name("welt.aufCouch")` (analog zu `welt.zentrieren`), der `koerperPos` auf die Couch-Sitzhöhe (`y` anpassen, falls `koerperPos` bisher nur `x/z` ändert -> `y` für Sitzhöhe vs. Stehhöhe sauber unterstützen!) und `koerperGier` exakt Richtung Fernseher setzt sowie `head.recenter()` aufruft.
   - Hotkey `Ctrl+Opt+C` in `Bewegung.swift` + lokaler Sofort-Sprachbefehl in `Sprache.swift` („auf die couch“, „hinsetzen“, „auf das sofa“) ohne Claude-Wartezeit.
 - **Abnahmekriterium Phase 1:**
-  - Halle mit großen Fenstern in den Sonnenuntergang rendert flüssig bei ≥ 30 FPS.
+  - Halle mit großen Fenstern in den Sonnenuntergang rendert flüssig bei 60 FPS (im Stand dokumentieren, falls die Aufnahme darunter drückt).
   - Couch, Teppich, Lowboard und mindestens Drache, Fee, Zwerg und Elf sind im Raum sichtbar und stilistisch stimmig.
   - `Ctrl+Opt+C` sowie der Sprachbefehl *„Auf die Couch“* setzen die Blickposition exakt auf Augenhöhe vor den TV-Standort.
 
 ---
 
-### Phase 2: MacBook-Desktop live auf gebogenem 100"-Holz-TV & schwebender Leinwand
+### Phase 2: MacBook-Desktop live auf schwebender 160"-Leinwand & 100"-Holz-TV
 **Ziel:** Der echte MacBook-Hauptbildschirm erscheint live, scharf und gebogen im Fantasy-Raum – umschaltbar und per Taste/Sprache anpassbar.
 
-- **M2.1 – Live-ScreenCaptureKit-Modul (`welt/Bildschirm.swift` + `build.sh`):**
-  - `build.sh` erweitern: `-framework ScreenCaptureKit -framework CoreMedia -framework CoreVideo` beim `swiftc`-Aufruf ergänzen und `NSScreenCaptureUsageDescription` in `Info.plist` eintragen.
-  - Neue Klasse `MacBildschirmCapture` in `Bildschirm.swift` (angelehnt an `fixbild/main.swift`, aber auf `CVMetalTextureCache` / `MTLTexture` optimiert):
-    - Über `SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)` gezielt das **Hauptdisplay (MacBook-Display)** auswählen (nicht `SIE HMD`!).
-    - Eigenes `PSVR Welt`-Fenster per `exceptingWindows` ausschließen, falls im Testbetrieb oder gespiegelt auf demselben Display gerendert wird.
-    - `SCStreamConfiguration`: 30 fps (`minimumFrameInterval = CMTime(value: 1, timescale: 30)`), native/scharfe Auflösung (z. B. volle Retina-Skalierung des Hauptdisplays bis max. 2560×1440 / 2880×1800 je nach M1-Last, `pixelFormat = kCVPixelFormatType_32BGRA`, `showsCursor = true`, `queueDepth = 3`).
+- **M2.1 – Live-ScreenCaptureKit-Modul (`welt/Objekte_Bildschirm.swift`, `build.sh` schon erweitert):**
+  - `build.sh` kompiliert bereits `*.swift` inkl. `ScreenCaptureKit`, `CoreMedia`, `CoreVideo` und `NSScreenCaptureUsageDescription`.
+  - Neue Datei `Objekte_Bildschirm.swift` (angelehnt an `fixbild/main.swift`, optimiert über `CVMetalTextureCache` / `MTLTexture`):
+    - **Erweiterter Desktop Pflicht:** Gezielt das **Hauptdisplay (MacBook-Display)** erfassen, nicht `SIE HMD`. Erkennen und ins HUD/Log melden, falls der Mac noch auf *Spiegeln* steht (sonst filmt der Fernseher die VR-App selbst).
+    - Eigenes `PSVR Welt`-Fenster im Testbetrieb ohne Brille per `exceptingWindows` ausschließen.
+    - `SCStreamConfiguration`: 60 fps (`minimumFrameInterval = CMTime(value: 1, timescale: 60)` bzw. passend zur Display-Rate), scharfe Auflösung (z. B. bis 2560×1440 / 2880×1800 je nach M1-Last, `pixelFormat = kCVPixelFormatType_32BGRA`, `showsCursor = true`, `queueDepth = 3`).
     - Zero-Copy-Übergabe per `CVMetalTextureCacheCreateTextureFromImage` an eine geteilte `MTLTexture`, die das `SCNMaterial` der Leinwand nutzt (sauber thread-sicher mit dem Render-Loop synchronisiert!).
     - Hinweis zur Erlaubnis: Beim ersten Start nach Einbau einmalig Bildschirmaufnahme-Berechtigung unter macOS für `PSVR Welt.app` bestätigen (bleibt dank Apple-Development-Signatur in `build.sh` über Neubauten erhalten).
-- **M2.2 – Gebogene 100"-Geometrie & Holzrahmen-TV vs. schwebende Leinwand (`Objekte.swift` / `Bildschirm.swift`):**
+- **M2.2 – Gebogene Screen-Geometrie: Schwebende 160"-Leinwand (Standard) & 100"-Holz-TV (`Objekte.swift` / `Objekte_Bildschirm.swift`):**
   - **Gebogene Screen-Geometrie (`SCNGeometry` aus Code):**
-    - Ein 16:9-Zylindersegment aus ca. 24–32 horizontalen Segmenten erzeugen (Standard: ~100 Zoll Diagonale = ~2,21 m Breite × ~1,25 m Höhe, leichte Krümmung z. B. Radius 3,8–4,5 m konkav zur Couch, saubere UV-Koordinaten von `0..1` ohne Verzerrung).
+    - Ein 16:9-Zylindersegment aus ca. 24–32 horizontalen Segmenten (leichte Krümmung konkav zur Couch, saubere UV-Koordinaten `0..1`).
     - Material des Bildschirms: `emission.contents = liveScreenTexture`, `diffuse.contents = NSColor.black`, `lightingModel = .constant` – so leuchtet das Mac-Bild selbstständig farbtreu, ohne vom orangen Sonnenuntergangslicht verfärbt zu werden.
-    - Schärfe-Tuning für Film + Text: `minificationFilter = .linear`, `magnificationFilter = .linear`, `mipFilter = .linear` (alternativ `.none` gegen Flimmern bei kleinem Text testen und dokumentieren), `maxAnisotropy = 8`.
-  - **Modus 1 – Großer Fernseher mit Holzrahmen (`modus = "tv"`):**
-    - Stilisierter Fantasy-Holzrahmen rund um die gebogene Screen-Geometrie (mitpassend gebogen oder als sauber umschließende Blende) auf dem Lowboard in ~2,5 m Abstand vor der Couch.
-  - **Modus 2 – Schwebende Kino-Leinwand (`modus = "leinwand"`):**
-    - Holzrahmen/Standfuß ausblenden, Screen-Größe größer skalierbar (z. B. 130–160 Zoll, frei schwebend über dem Couchbereich leicht geneigt/auf angenehmer Blickhöhe), optional mit dezenter magischer Lichtkante.
+    - Schärfe-Tuning für Film + Text: `minificationFilter = .linear`, `magnificationFilter = .linear`, `mipFilter = .linear` (alternativ `.none` testen), `maxAnisotropy = 8`.
+  - **Standard-Modus – Schwebende Kino-Leinwand (`modus = "leinwand"`):**
+    - Ca. **160 Zoll** (≈ 3,5 m breit in ~2,5 m Abstand, ~70° Blickwinkel ≈ 650–700 px Breite in der PSVR1), frei schwebend ohne Rahmen oder mit dezenter magischer Lichtkante; per `F`/`V` und Sprache **bis ~200 Zoll** skalierbar.
+  - **Zweiter Modus – Großer Fernseher mit Holzrahmen (`modus = "tv"`):**
+    - Ca. **100 Zoll** (~2,21 m × 1,25 m) im stilisierten Fantasy-Holzrahmen auf dem Lowboard in ~2,5 m Abstand vor der Couch.
   - **Umschaltung:** Sofort per Hotkey `Ctrl+Opt+T` sowie per Sprache („schwebende Leinwand“, „zurück zum Fernseher“).
 - **M2.3 – Dynamische TV-/Leinwand-Steuerung per Taste & Sprache (`Objekte.swift` + `Bewegung.swift` + `Sprache.swift`):**
   - Zustand persistent in `WorldState` (oder `welt/kino.json` als Teil von `welt.json`) speichern: `modus` (`tv`/`leinwand`), `groesse` (Faktor, Standard `1.0` = ~100 Zoll), `abstand` (Standard `2.5` m), `hoehe` (Mittelpunktshöhe über Boden), `kruemmung`.
@@ -124,7 +124,7 @@ Da kostenpflichtiges Tripo entfällt und das M1 MacBook Pro begrenzten Arbeitssp
     - `Ctrl+Opt+F / V` (oder frei wählbare freie Tasten): Bildschirm größer / kleiner bzw. näher / weiter.
   - Claude-Werkzeug in `World.werkzeuge`: z. B. `fernseher_einstellen` (`modus`, `groesse`, `abstand`, `hoehe`, `kruemmung`, `sichtbar`), sodass natürliche Sätze wie *„Mach den Fernseher 20 Prozent größer“*, *„Zieh die Leinwand einen halben Meter näher“* oder *„Schalt auf die schwebende Leinwand um“* exakt funktionieren.
 - **Abnahmekriterium Phase 2:**
-  - Kompletter MacBook-Hauptbildschirm (inkl. Mauszeiger und laufendem YouTube/Video) läuft flüssig mit ≥ 30 FPS auf dem gebogenen 100"-Holz-TV in 2,5 m Abstand.
+  - Kompletter MacBook-Hauptbildschirm (erweitert, inkl. Mauszeiger und YouTube/Video) läuft flüssig mit möglichst 60 FPS auf der schwebenden 160"-Leinwand und im 100"-Holz-TV-Modus.
   - `Ctrl+Opt+T` und Sprachbefehl wechseln nahtlos zwischen Holz-TV und schwebender Leinwand.
   - Größe, Abstand und Höhe lassen sich per Taste und Sprache anpassen und bleiben nach Neustart erhalten.
 
@@ -147,7 +147,7 @@ Da kostenpflichtiges Tripo entfällt und das M1 MacBook Pro begrenzten Arbeitssp
   - Als `~/psvr-kino/welt/welt.json` (und Sicherungskopie `~/psvr-kino/welt/welten/fantasy-kino.json`) speichern.
 - **Abnahmekriterium Phase 3:**
   - Doppelklick auf `PSVR Welt.app` (mit BetterDisplay RGB voller Bereich) startet direkt in der Fantasy-Sonnenuntergangs-Halle.
-  - Man sitzt per `Ctrl+Opt+C` oder „Auf die Couch“ bequem vor dem gebogenen 100"-Holz-TV mit laufendem Mac-Desktop, schaltet per `Ctrl+Opt+T` auf die schwebende Leinwand um, schaut Videos flüssig bei 30+ FPS und kann jederzeit per Sprache mit Claude & ElevenLabs Kreaturen oder Licht anpassen.
+  - Man sitzt per `Ctrl+Opt+C` oder „Auf die Couch“ bequem vor der schwebenden 160"-Leinwand (oder schaltet per `Ctrl+Opt+T` auf den 100"-Holz-TV um), schaut Videos flüssig bei 60 FPS und kann jederzeit per Sprache mit Claude & ElevenLabs Kreaturen, Größe oder Licht anpassen.
 
 ---
 
@@ -158,4 +158,4 @@ Da kostenpflichtiges Tripo entfällt und das M1 MacBook Pro begrenzten Arbeitssp
 3. **Neue Hotkeys vorab in `plan/README.md` eintragen**, damit keine Doppelbelegung entsteht.
 4. **Nach jeder Phase bauen und testen** mit:
    `/bin/bash ~/psvr-kino/welt/plan/bauen.sh <bereich>`
-5. **Protokoll & FPS prüfen:** `~/psvr-kino/welt/log.txt` auf `Stereo: 30 Bilder/s` (oder höher), Audio-/ElevenLabs-Zeiten und Fehlerfreiheit kontrollieren.
+5. **Protokoll & FPS prüfen:** `~/psvr-kino/welt/log.txt` auf `Stereo: 60 Bilder/s`, Spiegelungs-Warnung, Audio-/ElevenLabs-Zeiten und Fehlerfreiheit kontrollieren.
